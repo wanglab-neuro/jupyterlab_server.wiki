@@ -1,40 +1,39 @@
 
 ### Example deployments
-Simplest deployment for a small amount of users (0-100) and single server
-https://github.com/jupyterhub/the-littlest-jupyterhub
-MIT CSAIL (with MIT OIDC OAuth - MIT's OAuth2/OpenID service https://oidc.mit.edu/) (2016)
-https://github.com/gifford-lab/jupyterhub
-Dockerized JupyterHub server setup (used for MIT 16.32 Principles of Optimal Control and Estimation - with Hash authentication) 
-https://gitlab.com/mit-acl/lab/server-jupyterhub
-Medium-scale deployment with Docker Compose (2018)
-https://opendreamkit.org/2018/10/17/jupyterhub-docker/ 
-Deploying JupyterHub for Education (2015)
-https://docs.rackspace.com/blog/deploying-jupyterhub-for-education/
-KWARC (with discussion about why they didn't integrate SSO)
-https://kwarc.info/teaching/jupyter-documentation.pdf
+Simplest deployment for a small amount of users (0-100) and single server  
+https://github.com/jupyterhub/the-littlest-jupyterhub  
+MIT CSAIL (with MIT OIDC OAuth - MIT's OAuth2/OpenID service https://oidc.mit.edu/) (2016)  
+https://github.com/gifford-lab/jupyterhub  
+Dockerized JupyterHub server setup (used for MIT 16.32 Principles of Optimal Control and Estimation - with Hash authentication)   
+https://gitlab.com/mit-acl/lab/server-jupyterhub  
+Medium-scale deployment with Docker Compose (2018)  
+https://opendreamkit.org/2018/10/17/jupyterhub-docker/   
+Deploying JupyterHub for Education (2015)  
+https://docs.rackspace.com/blog/deploying-jupyterhub-for-education/  
+KWARC (with discussion about why they didn't integrate SSO)  
+https://kwarc.info/teaching/jupyter-documentation.pdf  
 
 ### Authentication
-[Native Authenticator](https://native-authenticator.readthedocs.io/en/latest/quickstart.html)
-[Kerberos](https://jupyterhub-kerberosauthenticator.readthedocs.io/en/latest/)
-[GitHub OAuth](https://oauthenticator.readthedocs.io/en/latest/getting-started.html#github-setup)
-	register app [here](https://github.com/organizations/wanglab-neuro/settings/applications/new)
+[Native Authenticator](https://native-authenticator.readthedocs.io/en/latest/quickstart.html)  
+[Kerberos](https://jupyterhub-kerberosauthenticator.readthedocs.io/en/latest/)  
+[GitHub OAuth](https://oauthenticator.readthedocs.io/en/latest/getting-started.html#github-setup)  
+	register app [here](https://github.com/organizations/wanglab-neuro/settings/applications/new)  
 
-OAuthenticator
-https://oauthenticator.readthedocs.io/en/latest/getting-started.html#general-setup
-https://gitlab.com/mit-acl/lab/server-jupyterhub/-/blob/master/docker-compose.yml
-https://github.com/jupyterhub/jupyterhub-deploy-docker
-
+OAuthenticator  
+https://oauthenticator.readthedocs.io/en/latest/getting-started.html#general-setup  
+https://gitlab.com/mit-acl/lab/server-jupyterhub/-/blob/master/docker-compose.yml  
+https://github.com/jupyterhub/jupyterhub-deploy-docker  
 
 ### Reverse Proxy
-Optional but useful. Can be on same host/container as hub, or separate container.
-https://jupyterhub.readthedocs.io/en/stable/reference/config-proxy.html
-Traefik: 
-https://jupyterhub-traefik-proxy.readthedocs.io/en/latest/install.html#traefik-proxy-installation
-https://opendreamkit.org/2018/10/17/jupyterhub-docker/
-nginx: 
-https://hands-on.cloud/docker-how-to-setup-jupyter-behind-nginx-proxy/
+Optional but useful. Can be on same host/container as hub, or separate container.  
+https://jupyterhub.readthedocs.io/en/stable/reference/config-proxy.html  
+Traefik:  
+https://jupyterhub-traefik-proxy.readthedocs.io/en/latest/install.html#traefik-proxy-installation  
+https://opendreamkit.org/2018/10/17/jupyterhub-docker/  
+nginx:  
+https://hands-on.cloud/docker-how-to-setup-jupyter-behind-nginx-proxy/  
 
-### enabling HTTPS
+### Enabling HTTPS
 https://jupyterhub.readthedocs.io/en/stable/getting-started/security-basics.html
 
 * Request hostname and static IP
@@ -138,7 +137,7 @@ This works right away for new users. Existing users don't see the folder until r
 ### How do I share links to notebooks?
 https://jupyterhub.readthedocs.io/en/stable/getting-started/faq.html#how-do-i-share-links-to-notebooks
 
-### group utilities
+### Group utilities
 creating groups: https://www.techrepublic.com/article/how-to-create-users-and-groups-in-linux-from-the-command-line/ 
 https://github.com/gutow/tljh_grp_utils
 listing groups
@@ -161,7 +160,6 @@ sudo chmod g+s /data/shared
 Then add each user to group and mount directory as volume in c.DockerSpawner.volumes  
 `'/data/shared': home_dir + '/shared'`  
 
-
 ### Conda environments
 Create environment, then add kernel.  
 https://softwarejargon.com/jupyterlab-and-conda-environment-installation-and-setup/  
@@ -171,8 +169,7 @@ For env called jmatlab:
 	-> simple way to add kernel: `python kernel install --name=jmatlab`  
 	-> official ipython doc: `python -m ipykernel install --user --name jmatlab --display-name "Python (jmatlab)"`  
 
-
-### single user multiple containers
+### Single user multiple containers
 See DockerSpawner doc / https://github.com/jupyterhub/dockerspawner/issues/257 / phockett_jupyterhub-docker - jupyter branch  
 c.JupyterHub.allow_named_servers=True  
 c.JupyterHub.spawner_class = 'dockerspawner.DockerSpawner'  
